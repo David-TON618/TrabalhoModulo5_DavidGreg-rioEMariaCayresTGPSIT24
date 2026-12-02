@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Nights",
+    "artist": "Frank Ocean",
+    "genre": "R&B",
+    "duration": 307
+  },
+  {
+    "id": 2,
+    "name": "SLOW DANCING IN THE DARK",
+    "artist": "Joji",
+    "genre": "R&B",
+    "duration": 209
+  },
+  {
+    "id": 3,
+    "name": "505",
+    "artist": "Arctic Monkeys",
+    "genre": "Rock",
+    "duration": 253
+  },
+  {
+    "id": 4,
+    "name": "Blinding Lights",
+    "artist": "The Weeknd",
+    "genre": "Pop",
+    "duration": 200
+  },
+  {
+    "id": 5,
+    "name": "One More Time",
+    "artist": "Daft Punk",
+    "genre": "Electronic",
+    "duration": 320
+  }
+]
