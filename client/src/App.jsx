@@ -1,62 +1,215 @@
-
-import { useEffect, useState } from 'react'
-import Formulario from './components/Formulario'
-import Item from './components/Item'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
+
+const API = 'http://localhost:3000/api/musicas'
+const GENRES = ['R&B', 'Rock', 'Pop']
+const EMPTY = { name: '', artist: '', genre: '', duration: '' }
+
+// Cor da capa de reserva, gerada a partir do nome
+const hueOf = (text = '') =>
+  [...text].reduce((acc, c) => (acc * 31 + c.charCodeAt(0)) % 360, 7)
+
+const formatTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
+
+function Cover({ name, artist, image }) {
+  const [src, setSrc] = useState(image || null)
+  const h = hueOf(name)
+
+  // Se a música não tiver imagem, procura a capa do álbum
+  useEffect(() => {
+    if (image) return
+    let cancelled = false
+    const term = encodeURIComponent(`${name} ${artist}`)
+    fetch(`https://itunes.apple.com/search?term=${term}&entity=song&limit=1`)
+      .then((r) => r.json())
+      .then((data) => {
+        const url = data.results?.[0]?.artworkUrl100
+        if (url && !cancelled) setSrc(url.replace('100x100', '600x600'))
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [name, artist, image])
+
+  return (
+    <div className="cover" style={{ '--h1': h, '--h2': (h + 65) % 360 }}>
+      <div className="disc" aria-hidden="true" />
+      <div className="art">
+        <span>{name.charAt(0)}</span>
+        {src && <img src={src} alt={`Cover of ${name}`} loading="lazy" />}
+      </div>
+    </div>
+  )
+}
 
 function App() {
   const [musicas, setMusicas] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-
-  function adicionarMusica(novaMusica) {
-  setMusicas(musicas => [...musicas, novaMusica])
-}
+  const [form, setForm] = useState(EMPTY)
+  const [saving, setSaving] = useState(false)
+  const [formError, setFormError] = useState('')
+  const [query, setQuery] = useState('')
+  const [genre, setGenre] = useState('All')
 
   useEffect(() => {
-    fetch('http://localhost:3000/api/musicas')
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Erro ao carregar músicas')
-        }
-
-        return response.json()
+    fetch(API)
+      .then((r) => {
+        if (!r.ok) throw new Error('Could not load your music. Is the server running?')
+        return r.json()
       })
-      .then(data => {
-        setMusicas(data)
-        setLoading(false)
-      })
-      .catch(error => {
-        setError(error.message)
-        setLoading(false)
-      })
+      .then((data) => setMusicas(data))
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false))
   }, [])
+
+  const setField = (key) => (e) => setForm({ ...form, [key]: e.target.value })
+
+  async function handleSubmit(e) {
+    e.preventDefault()
+    setFormError('')
+    if (!form.name.trim() || !form.artist.trim() || !form.genre || !form.duration) {
+      setFormError('Fill in every field to add the song.')
+      return
+    }
+    setSaving(true)
+    try {
+      const res = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          artist: form.artist.trim(),
+          genre: form.genre,
+          duration: Number(form.duration),
+        }),
+      })
+      if (!res.ok) throw new Error()
+      const created = await res.json()
+      setMusicas((prev) => [created, ...prev])
+      setForm(EMPTY)
+    } catch {
+      setFormError('Could not save the song. Try again.')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const genres = useMemo(
+    () => ['All', ...new Set([...GENRES, ...musicas.map((m) => m.genre).filter(Boolean)])],
+    [musicas]
+  )
+
+  const visible = musicas.filter((m) => {
+    const matchGenre = genre === 'All' || m.genre === genre
+    const q = query.trim().toLowerCase()
+    const matchQuery = !q || m.name.toLowerCase().includes(q) || m.artist.toLowerCase().includes(q)
+    return matchGenre && matchQuery
+  })
+
+  const totalMinutes = Math.round(musicas.reduce((sum, m) => sum + (m.duration || 0), 0) / 60)
 
   return (
     <main className="container">
       <header className="header">
         <div>
-          <p className="subtitle">YOUR PERSONAL LIBRARY</p>
           <h1>Music Collection</h1>
-          <p className="description">
-            Your music, all in one place.
-          </p>
+          <p className="description">Your music, all in one place.</p>
         </div>
-
-        <span className="song-count">
-          {musicas.length} TRACKS
-        </span>
+        <dl className="stats">
+          <div>
+            <dd>{musicas.length}</dd>
+            <dt>tracks</dt>
+          </div>
+          <div>
+            <dd>{totalMinutes}</dd>
+            <dt>minutes</dt>
+          </div>
+        </dl>
       </header>
 
-      <Formulario onAdicionar={adicionarMusica} />
+      <section className="form-section">
+        <h2>Add new music</h2>
+        <form className="formulario" onSubmit={handleSubmit} noValidate>
+          <div className="input-group">
+            <label htmlFor="name">Song name</label>
+            <input id="name" type="text" placeholder="Ex: Nights" value={form.name} onChange={setField('name')} />
+          </div>
+          <div className="input-group">
+            <label htmlFor="artist">Artist</label>
+            <input id="artist" type="text" placeholder="Ex: Frank Ocean" value={form.artist} onChange={setField('artist')} />
+          </div>
+          <div className="input-group">
+            <label htmlFor="genre">Genre</label>
+            <select id="genre" value={form.genre} onChange={setField('genre')}>
+              <option value="">Select a genre</option>
+              {GENRES.map((g) => (
+                <option key={g}>{g}</option>
+              ))}
+            </select>
+          </div>
+          <div className="input-group">
+            <label htmlFor="duration">Duration (seconds)</label>
+            <input id="duration" type="number" min="1" placeholder="Ex: 307" value={form.duration} onChange={setField('duration')} />
+          </div>
+          <div className="form-footer">
+            <p className="form-error" role="alert">{formError}</p>
+            <button type="submit" className="btn-submit" disabled={saving}>
+              {saving ? 'Saving…' : 'Add song'}
+            </button>
+          </div>
+        </form>
+      </section>
 
-      <section className="music-grid">
-        {loading && <p>Loading music...</p>}
-        {error && <p>{error}</p>}
+      <section>
+        <div className="toolbar">
+          <div className="chips" role="group" aria-label="Filter by genre">
+            {genres.map((g) => (
+              <button
+                key={g}
+                type="button"
+                className={`chip ${g === genre ? 'active' : ''}`}
+                aria-pressed={g === genre}
+                onClick={() => setGenre(g)}
+              >
+                {g}
+              </button>
+            ))}
+          </div>
+          <input
+            className="search"
+            type="search"
+            placeholder="Search by song or artist"
+            aria-label="Search by song or artist"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </div>
 
-        {!loading && !error && musicas.map(musica => (
-          <Item key={musica.id} musica={musica} />
-        ))}
+        {loading && <p className="state">Loading your music…</p>}
+        {error && <p className="state error">{error}</p>}
+        {!loading && !error && visible.length === 0 && (
+          <p className="state">
+            {musicas.length === 0 ? 'No songs yet. Add your first one above.' : 'No songs match your filters.'}
+          </p>
+        )}
+
+        <div className="music-grid">
+          {!loading &&
+            !error &&
+            visible.map((m) => (
+              <article key={m.id} className="card-musica">
+                <Cover name={m.name} artist={m.artist} image={m.image} />
+                <h3 className="card-nome" title={m.name}>{m.name}</h3>
+                <p className="card-artista">{m.artist}</p>
+                <div className="card-footer">
+                  <span className="card-genero">{m.genre}</span>
+                  <span className="card-duracao">{formatTime(m.duration)}</span>
+                </div>
+              </article>
+            ))}
+        </div>
       </section>
     </main>
   )
