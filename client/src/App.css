@@ -141,6 +141,75 @@ body {
   background: #2c2c32;
 }
 
+/* Upload da capa */
+.upload { grid-column: 1 / -1; }
+
+.upload-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.upload-preview {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 2px dashed var(--line);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 1.6rem;
+}
+
+.upload-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.upload-btn {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 2px solid var(--line);
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.upload-btn:hover {
+  background: #2c2c32;
+  border-color: var(--green);
+}
+
+.file-input:focus-visible + .upload-btn {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.file-name {
+  color: var(--muted);
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
+}
+
 .form-footer {
   grid-column: 1 / -1;
   display: flex;

@@ -25,7 +25,7 @@ function Cover({ name, image }) {
   const [attempt, setAttempt] = useState(0)
   const h = hueOf(name)
 
-  // 1º: campo "cover" guardado no servidor
+  // 1º: campo "cover" guardado no servidor (upload)
   // 2º: /covers/<nome-da-musica>.jpg|png|jpeg|webp
   const candidates = [
     ...(image ? [image] : []),
@@ -61,6 +61,11 @@ function App() {
   const [query, setQuery] = useState('')
   const [genre, setGenre] = useState('All')
 
+  // Upload da capa
+  const [file, setFile] = useState(null)
+  const [preview, setPreview] = useState('')
+  const [fileKey, setFileKey] = useState(0)
+
   const [liked, setLiked] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('liked')) || []
@@ -72,6 +77,24 @@ function App() {
   useEffect(() => {
     localStorage.setItem('liked', JSON.stringify(liked))
   }, [liked])
+
+  // Liberta a pré-visualização antiga da memória
+  useEffect(() => {
+    return () => {
+      if (preview) URL.revokeObjectURL(preview)
+    }
+  }, [preview])
+
+  useEffect(() => {
+    fetch(API)
+      .then((r) => {
+        if (!r.ok) throw new Error('Could not load your music. Is the server running?')
+        return r.json()
+      })
+      .then((data) => setMusicas(data))
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false))
+  }, [])
 
   const toggleLike = (id) =>
     setLiked((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
@@ -88,18 +111,29 @@ function App() {
     }
   }
 
-  useEffect(() => {
-    fetch(API)
-      .then((r) => {
-        if (!r.ok) throw new Error('Could not load your music. Is the server running?')
-        return r.json()
-      })
-      .then((data) => setMusicas(data))
-      .catch((e) => setError(e.message))
-      .finally(() => setLoading(false))
-  }, [])
-
   const setField = (key) => (e) => setForm({ ...form, [key]: e.target.value })
+
+  function handleFile(e) {
+    const f = e.target.files[0]
+    setFormError('')
+    if (!f) {
+      setFile(null)
+      setPreview('')
+      return
+    }
+    if (!['image/png', 'image/jpeg'].includes(f.type)) {
+      setFormError('Only PNG and JPEG images are allowed.')
+      e.target.value = ''
+      return
+    }
+    if (f.size > 5 * 1024 * 1024) {
+      setFormError('The image must be 5 MB or smaller.')
+      e.target.value = ''
+      return
+    }
+    setFile(f)
+    setPreview(URL.createObjectURL(f))
+  }
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -110,20 +144,22 @@ function App() {
     }
     setSaving(true)
     try {
-      const res = await fetch(API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          artist: form.artist.trim(),
-          genre: form.genre,
-          duration: Number(form.duration),
-        }),
-      })
+      const data = new FormData()
+      data.append('name', form.name.trim())
+      data.append('artist', form.artist.trim())
+      data.append('genre', form.genre)
+      data.append('duration', form.duration)
+      if (file) data.append('cover', file)
+
+      // Sem "Content-Type": o browser define-o sozinho para ficheiros
+      const res = await fetch(API, { method: 'POST', body: data })
       if (!res.ok) throw new Error()
       const created = await res.json()
       setMusicas((prev) => [created, ...prev])
       setForm(EMPTY)
+      setFile(null)
+      setPreview('')
+      setFileKey((k) => k + 1) // limpa o campo do ficheiro
     } catch {
       setFormError('Could not save the song. Try again.')
     } finally {
@@ -189,6 +225,28 @@ function App() {
             <label htmlFor="duration">Duration (seconds)</label>
             <input id="duration" type="number" min="1" placeholder="Ex: 307" value={form.duration} onChange={setField('duration')} />
           </div>
+
+          <div className="input-group upload">
+            <label htmlFor="cover">Album cover (optional)</label>
+            <div className="upload-row">
+              <div className="upload-preview">
+                {preview ? <img src={preview} alt="Selected cover preview" /> : <span>♪</span>}
+              </div>
+              <input
+                key={fileKey}
+                id="cover"
+                type="file"
+                accept="image/png,image/jpeg"
+                className="file-input"
+                onChange={handleFile}
+              />
+              <label htmlFor="cover" className="upload-btn">
+                {file ? 'Change image' : 'Choose image'}
+              </label>
+              <span className="file-name">{file ? file.name : 'PNG or JPEG, up to 5 MB'}</span>
+            </div>
+          </div>
+
           <div className="form-footer">
             <p className="form-error" role="alert">{formError}</p>
             <button type="submit" className="btn-submit" disabled={saving}>
