@@ -1,29 +1,60 @@
 
 import { useState } from 'react'
 
-function Formulario( {onAdicionar} ) {
+function Formulario({ onAdicionar }) {
   const [name, setName] = useState('')
   const [artist, setArtist] = useState('')
   const [genre, setGenre] = useState('')
   const [duration, setDuration] = useState('')
   const [cover, setCover] = useState(null)
 
-  
+  const [formError, setFormError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
- function handleSubmit(e) {
-  e.preventDefault()
+  async function handleSubmit(e) {
+    e.preventDefault()
 
-  const novaMusica = {
-    id: Date.now(),
-    name,
-    artist,
-    genre,
-    duration: Number(duration),
-    cover: cover ? URL.createObjectURL(cover) : ''
+    setFormError('')
+    setSubmitting(true)
+
+    const formData = new FormData()
+
+    formData.append('name', name)
+    formData.append('artist', artist)
+    formData.append('genre', genre)
+    formData.append('duration', duration)
+
+    if (cover) {
+      formData.append('cover', cover)
+    }
+
+    try {
+      const response = await fetch('http://localhost:3000/api/musicas', {
+        method: 'POST',
+        body: formData
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error)
+      }
+
+      onAdicionar(data)
+
+      setName('')
+      setArtist('')
+      setGenre('')
+      setDuration('')
+      setCover(null)
+      e.target.reset()
+
+    } catch (error) {
+      setFormError(error.message)
+    } finally {
+      setSubmitting(false)
+    }
   }
-
-  onAdicionar(novaMusica)
-}
 
   return (
     <section className="add-music">
@@ -101,8 +132,14 @@ function Formulario( {onAdicionar} ) {
           </div>
         )}
 
-        <button type="submit" className="add-button">
-          Add song
+        {formError && <p>{formError}</p>}
+
+        <button
+          type="submit"
+          className="add-button"
+          disabled={submitting}
+        >
+          {submitting ? 'Adding...' : 'Add song'}
         </button>
       </form>
     </section>

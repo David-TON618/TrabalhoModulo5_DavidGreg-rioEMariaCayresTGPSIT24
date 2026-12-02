@@ -38,5 +38,13 @@
     "genre": "Electronic",
     "duration": 320,
     "cover": "/covers/one-more-time.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Teste 123",
+    "artist": "David",
+    "genre": "Other",
+    "duration": 6767,
+    "cover": "/covers/1796245620913.png"
   }
 ]
