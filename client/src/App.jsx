@@ -3,7 +3,17 @@ import './App.css'
 
 const API = 'http://localhost:3000/api/musicas'
 const GENRES = ['R&B', 'Rock', 'Pop']
+const EXTS = ['jpg', 'png', 'jpeg', 'webp']
 const EMPTY = { name: '', artist: '', genre: '', duration: '' }
+
+// "Slow Dancing in the Dark" -> "slow-dancing-in-the-dark"
+const slug = (text = '') =>
+  text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '')
 
 // Cor da capa de reserva, gerada a partir do nome
 const hueOf = (text = '') =>
@@ -11,33 +21,31 @@ const hueOf = (text = '') =>
 
 const formatTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
-function Cover({ name, artist, image }) {
-  const [src, setSrc] = useState(image || null)
+function Cover({ name, image }) {
+  const [attempt, setAttempt] = useState(0)
   const h = hueOf(name)
 
-  // Se a música não tiver imagem, procura a capa do álbum
-  useEffect(() => {
-    if (image) return
-    let cancelled = false
-    const term = encodeURIComponent(`${name} ${artist}`)
-    fetch(`https://itunes.apple.com/search?term=${term}&entity=song&limit=1`)
-      .then((r) => r.json())
-      .then((data) => {
-        const url = data.results?.[0]?.artworkUrl100
-        if (url && !cancelled) setSrc(url.replace('100x100', '600x600'))
-      })
-      .catch(() => {})
-    return () => {
-      cancelled = true
-    }
-  }, [name, artist, image])
+  // 1º: /covers/<nome-da-musica>.jpg|png|jpeg|webp
+  // 2º (reserva): campo "image" da base de dados
+  const candidates = [
+    ...EXTS.map((ext) => `/covers/${slug(name)}.${ext}`),
+    ...(image ? [/^(https?:)?\//.test(image) ? image : `/covers/${image}`] : []),
+  ]
+  const src = candidates[attempt] ?? null
 
   return (
     <div className="cover" style={{ '--h1': h, '--h2': (h + 65) % 360 }}>
       <div className="disc" aria-hidden="true" />
       <div className="art">
         <span>{name.charAt(0)}</span>
-        {src && <img src={src} alt={`Cover of ${name}`} loading="lazy" />}
+        {src && (
+          <img
+            key={src}
+            src={src}
+            alt={`Cover of ${name}`}
+            onError={() => setAttempt((a) => a + 1)}
+          />
+        )}
       </div>
     </div>
   )
@@ -52,6 +60,21 @@ function App() {
   const [formError, setFormError] = useState('')
   const [query, setQuery] = useState('')
   const [genre, setGenre] = useState('All')
+
+  const [liked, setLiked] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('liked')) || []
+    } catch {
+      return []
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem('liked', JSON.stringify(liked))
+  }, [liked])
+
+  const toggleLike = (id) =>
+    setLiked((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
 
   useEffect(() => {
     fetch(API)
@@ -97,12 +120,13 @@ function App() {
   }
 
   const genres = useMemo(
-    () => ['All', ...new Set([...GENRES, ...musicas.map((m) => m.genre).filter(Boolean)])],
+    () => ['All', 'Liked', ...new Set([...GENRES, ...musicas.map((m) => m.genre).filter(Boolean)])],
     [musicas]
   )
 
   const visible = musicas.filter((m) => {
-    const matchGenre = genre === 'All' || m.genre === genre
+    const matchGenre =
+      genre === 'All' || (genre === 'Liked' ? liked.includes(m.id) : m.genre === genre)
     const q = query.trim().toLowerCase()
     const matchQuery = !q || m.name.toLowerCase().includes(q) || m.artist.toLowerCase().includes(q)
     return matchGenre && matchQuery
@@ -173,7 +197,7 @@ function App() {
                 aria-pressed={g === genre}
                 onClick={() => setGenre(g)}
               >
-                {g}
+                {g === 'Liked' ? '♥ Liked' : g}
               </button>
             ))}
           </div>
@@ -198,17 +222,29 @@ function App() {
         <div className="music-grid">
           {!loading &&
             !error &&
-            visible.map((m) => (
-              <article key={m.id} className="card-musica">
-                <Cover name={m.name} artist={m.artist} image={m.image} />
-                <h3 className="card-nome" title={m.name}>{m.name}</h3>
-                <p className="card-artista">{m.artist}</p>
-                <div className="card-footer">
-                  <span className="card-genero">{m.genre}</span>
-                  <span className="card-duracao">{formatTime(m.duration)}</span>
-                </div>
-              </article>
-            ))}
+            visible.map((m) => {
+              const isLiked = liked.includes(m.id)
+              return (
+                <article key={m.id} className="card-musica">
+                  <Cover name={m.name} image={m.image} />
+                  <button
+                    type="button"
+                    className={`like ${isLiked ? 'on' : ''}`}
+                    onClick={() => toggleLike(m.id)}
+                    aria-pressed={isLiked}
+                    aria-label={isLiked ? `Remove ${m.name} from liked` : `Like ${m.name}`}
+                  >
+                    {isLiked ? '♥' : '♡'}
+                  </button>
+                  <h3 className="card-nome" title={m.name}>{m.name}</h3>
+                  <p className="card-artista">{m.artist}</p>
+                  <div className="card-footer">
+                    <span className="card-genero">{m.genre}</span>
+                    <span className="card-duracao">{formatTime(m.duration)}</span>
+                  </div>
+                </article>
+              )
+            })}
         </div>
       </section>
     </main>
