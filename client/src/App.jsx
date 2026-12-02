@@ -25,11 +25,11 @@ function Cover({ name, image }) {
   const [attempt, setAttempt] = useState(0)
   const h = hueOf(name)
 
-  // 1º: /covers/<nome-da-musica>.jpg|png|jpeg|webp
-  // 2º (reserva): campo "image" da base de dados
+  // 1º: campo "cover" guardado no servidor
+  // 2º: /covers/<nome-da-musica>.jpg|png|jpeg|webp
   const candidates = [
+    ...(image ? [image] : []),
     ...EXTS.map((ext) => `/covers/${slug(name)}.${ext}`),
-    ...(image ? [/^(https?:)?\//.test(image) ? image : `/covers/${image}`] : []),
   ]
   const src = candidates[attempt] ?? null
 
@@ -75,6 +75,18 @@ function App() {
 
   const toggleLike = (id) =>
     setLiked((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+
+  async function handleDelete(m) {
+    if (!window.confirm(`Delete "${m.name}"?`)) return
+    try {
+      const res = await fetch(`${API}/${m.id}`, { method: 'DELETE' })
+      if (!res.ok) throw new Error()
+      setMusicas((prev) => prev.filter((x) => x.id !== m.id))
+      setLiked((prev) => prev.filter((x) => x !== m.id))
+    } catch {
+      alert('Could not delete the song. Is the server updated and restarted?')
+    }
+  }
 
   useEffect(() => {
     fetch(API)
@@ -226,7 +238,8 @@ function App() {
               const isLiked = liked.includes(m.id)
               return (
                 <article key={m.id} className="card-musica">
-                  <Cover name={m.name} image={m.image} />
+                  <Cover name={m.name} image={m.cover} />
+
                   <button
                     type="button"
                     className={`like ${isLiked ? 'on' : ''}`}
@@ -236,6 +249,16 @@ function App() {
                   >
                     {isLiked ? '♥' : '♡'}
                   </button>
+
+                  <button
+                    type="button"
+                    className="delete"
+                    onClick={() => handleDelete(m)}
+                    aria-label={`Delete ${m.name}`}
+                  >
+                    ✕
+                  </button>
+
                   <h3 className="card-nome" title={m.name}>{m.name}</h3>
                   <p className="card-artista">{m.artist}</p>
                   <div className="card-footer">

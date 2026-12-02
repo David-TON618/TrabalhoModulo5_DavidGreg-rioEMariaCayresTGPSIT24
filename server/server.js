@@ -86,7 +86,29 @@ app.post('/api/musicas', upload.single('cover'), (req, res) => {
 
   res.status(201).json(novaMusica)
 })
+app.delete('/api/musicas/:id', (req, res) => {
+  const id = Number(req.params.id)
+  const index = musicas.findIndex((musica) => musica.id === id)
 
+  if (index === -1) {
+    return res.status(404).json({ error: 'Song not found.' })
+  }
+
+  const [removida] = musicas.splice(index, 1)
+  save()
+
+  // Apaga o ficheiro da capa, mas só se foi enviado por upload
+  // (nome só com números, como 1796245620913.png), para não
+  // apagar capas como nights.jpg que são tuas
+  if (removida.cover) {
+    const file = path.basename(removida.cover)
+    if (/^\d+\.(png|jpe?g)$/.test(file)) {
+      fs.unlink(path.join(coversPath, file), () => {})
+    }
+  }
+
+  res.status(204).end()
+})
 app.listen(PORT, () => {
   console.log(`Music API running on http://localhost:${PORT}`)
 })
