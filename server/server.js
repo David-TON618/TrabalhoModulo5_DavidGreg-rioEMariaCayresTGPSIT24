@@ -22,5 +22,5 @@ app.get('/api/musicas', (req, res) => {
 })
 
 app.listen(PORT, () => {
-  console.log(`Server a correr em http://localhost:${PORT}`)
+  console.log(`Music API running on http://localhost:${PORT}`)
 })

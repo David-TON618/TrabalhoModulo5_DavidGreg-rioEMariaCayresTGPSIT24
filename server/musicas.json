@@ -4,34 +4,39 @@
     "name": "Nights",
     "artist": "Frank Ocean",
     "genre": "R&B",
-    "duration": 307
+    "duration": 307,
+    "cover": "/covers/nights.jpg"
   },
   {
     "id": 2,
     "name": "SLOW DANCING IN THE DARK",
     "artist": "Joji",
     "genre": "R&B",
-    "duration": 209
+    "duration": 209,
+    "cover": "/covers/slow-dancing.jpg"
   },
   {
     "id": 3,
     "name": "505",
     "artist": "Arctic Monkeys",
     "genre": "Rock",
-    "duration": 253
+    "duration": 253,
+    "cover": "/covers/505.jpg"
   },
   {
     "id": 4,
     "name": "Blinding Lights",
     "artist": "The Weeknd",
     "genre": "Pop",
-    "duration": 200
+    "duration": 200,
+    "cover": "/covers/blinding-lights.jpg"
   },
   {
     "id": 5,
     "name": "One More Time",
     "artist": "Daft Punk",
     "genre": "Electronic",
-    "duration": 320
+    "duration": 320,
+    "cover": "/covers/one-more-time.jpg"
   }
 ]
