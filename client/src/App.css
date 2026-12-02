@@ -1,4 +1,8 @@
 
+p {
+  color: #ffffff;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -80,4 +84,78 @@
   margin-top: 16px;
   color: #888;
   font-size: 11px;
+}
+
+
+.add-music {
+  margin-bottom: 45px;
+}
+
+.add-music h2 {
+  color: #ffffff;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.music-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  background: #181818;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #bdbdbd;
+  font-size: 13px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  background: #242424;
+  color: white;
+  border: 1px solid #383838;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #a78bfa;
+}
+
+.form-group input::placeholder {
+  color: #777;
+}
+
+.add-button {
+  align-self: end;
+  padding: 12px 20px;
+  background: #a78bfa;
+  color: #101010;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.add-button:hover {
+  background: #bba5ff;
+}
+
+@media (max-width: 600px) {
+  .music-form {
+    grid-template-columns: 1fr;
+  }
 }

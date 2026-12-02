@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react'
+import Formulario from './components/Formulario'
 import Item from './components/Item'
 import './App.css'
 
@@ -7,6 +8,10 @@ function App() {
   const [musicas, setMusicas] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  function adicionarMusica(novaMusica) {
+  setMusicas(musicas => [...musicas, novaMusica])
+}
 
   useEffect(() => {
     fetch('http://localhost:3000/api/musicas')
@@ -42,6 +47,8 @@ function App() {
           {musicas.length} TRACKS
         </span>
       </header>
+
+      <Formulario onAdicionar={adicionarMusica} />
 
       <section className="music-grid">
         {loading && <p>Loading music...</p>}
