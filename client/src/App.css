@@ -7,16 +7,16 @@
   --line: #34343b;
   --text: #ffffff;
   --muted: #a7a7b0;
-  --green: #311ed7;
-  --pink: #cdff4f;
+  --green: #03c126;
+  --pink: #ff009d;
   --yellow: #ffd84d;
 }
 
 body {
   margin: 0;
   background:
-    radial-gradient(600px 400px at 90% -5%, rgba(255, 79, 163, 0.22), transparent 70%),
-    radial-gradient(700px 500px at 0% 0%, rgba(30, 215, 96, 0.18), transparent 70%),
+    radial-gradient(600px 400px at 90% -5%, rgba(255, 64, 156, 0.22), transparent 70%),
+    radial-gradient(700px 500px at 0% 0%, rgba(12, 239, 91, 0.18), transparent 70%),
     var(--bg);
   background-attachment: fixed;
   color: var(--text);

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 
 const API = 'http://localhost:3000/api/musicas'
-const GENRES = ['R&B', 'Rock', 'Pop']
+const GENRES = ['R&B', 'Rock', 'Pop', 'Hip Hop', 'Rap', 'Indie', 'Funk', 'Sertanejo', 'Eletrônica', 'MPB', 'Jazz', 'Clássica','Fado','Reggae','Samba','Blues','Gospel','Country','Punk','Metal','Vocaloid','Game','Asmr','Forró','Pagode','Tango','Salsa','K-Pop','J-Pop','Flamenco']
 const EXTS = ['jpg', 'png', 'jpeg', 'webp']
 const EMPTY = { name: '', artist: '', genre: '', duration: '' }
 

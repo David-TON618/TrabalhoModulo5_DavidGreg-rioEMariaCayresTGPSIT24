@@ -62,5 +62,149 @@
     "genre": "R&B",
     "duration": 207,
     "cover": "/covers/1796309876763.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Best Of You",
+    "artist": "Foo Fighters",
+    "genre": "Rock",
+    "duration": 256,
+    "cover": "/covers/1796311131133.png"
+  },
+  {
+    "id": 10,
+    "name": "Just the Two of Us",
+    "artist": "Bill Withers e Grover Washington Jr.",
+    "genre": "Jazz",
+    "duration": 239,
+    "cover": "/covers/1796311371289.jpg"
+  },
+  {
+    "id": 11,
+    "name": "Crazy",
+    "artist": "CeeLo Green, Danger Mouse e Gnarls Barkley",
+    "genre": "Eletrônica",
+    "duration": 181,
+    "cover": "/covers/1796311568266.jpg"
+  },
+  {
+    "id": 12,
+    "name": "ROT FOR CLOUT",
+    "artist": "Jamie Paige",
+    "genre": "Vocaloid",
+    "duration": 228,
+    "cover": "/covers/1796312027666.jpg"
+  },
+  {
+    "id": 13,
+    "name": "Find Your Flame",
+    "artist": "DIGITAL DESCENDANT, hongmika",
+    "genre": "Game",
+    "duration": 317,
+    "cover": "/covers/1796312325222.jpg"
+  },
+  {
+    "id": 14,
+    "name": "BIRDBRAIN",
+    "artist": "Jamie Paige",
+    "genre": "Vocaloid",
+    "duration": 257,
+    "cover": "/covers/1796312411071.jpg"
+  },
+  {
+    "id": 15,
+    "name": "IT DOESN'T END HERE",
+    "artist": "DIGITAL DESCENDANT, hongmika",
+    "genre": "Game",
+    "duration": 385,
+    "cover": "/covers/1796312569127.jpg"
+  },
+  {
+    "id": 16,
+    "name": "Pizza Galaxy",
+    "artist": "DIGITAL DESCENDANT",
+    "genre": "Eletrônica",
+    "duration": 345,
+    "cover": "/covers/1796312858077.jpg"
+  },
+  {
+    "id": 17,
+    "name": "DOPAMINA",
+    "artist": "Gianzin",
+    "genre": "R&B",
+    "duration": 275,
+    "cover": "/covers/1796313034246.jpg"
+  },
+  {
+    "id": 18,
+    "name": "YARARARA",
+    "artist": "AnythingBecomeMoe",
+    "genre": "Vocaloid",
+    "duration": 147,
+    "cover": "/covers/1796313147886.jpg"
+  },
+  {
+    "id": 19,
+    "name": "Override",
+    "artist": "Yoshida Yasei",
+    "genre": "Vocaloid",
+    "duration": 139,
+    "cover": "/covers/1796313399156.jpg"
+  },
+  {
+    "id": 20,
+    "name": "Coraline",
+    "artist": "Måneskin",
+    "genre": "Rock",
+    "duration": 300,
+    "cover": "/covers/1796313635706.jpg"
+  },
+  {
+    "id": 21,
+    "name": "Confessions of a Rotten Girl",
+    "artist": "SAWTOWNE",
+    "genre": "Vocaloid",
+    "duration": 206,
+    "cover": "/covers/1796313808202.png"
+  },
+  {
+    "id": 22,
+    "name": "Konton Boogie",
+    "artist": "jon-YAKITORY",
+    "genre": "Vocaloid",
+    "duration": 154,
+    "cover": "/covers/1796313896610.jpg"
+  },
+  {
+    "id": 23,
+    "name": "Fuel",
+    "artist": "Eminem",
+    "genre": "Rap",
+    "duration": 213,
+    "cover": "/covers/1796314105485.jpg"
+  },
+  {
+    "id": 24,
+    "name": "All Eyez on Me",
+    "artist": "2PAC",
+    "genre": "Rap",
+    "duration": 307,
+    "cover": "/covers/1796314201684.jpg"
+  },
+  {
+    "id": 25,
+    "name": "Not Like Us",
+    "artist": "Kendrick Lamar",
+    "genre": "Hip Hop",
+    "duration": 274,
+    "cover": "/covers/1796314386436.jpg"
+  },
+  {
+    "id": 26,
+    "name": "Master of Puppets",
+    "artist": "Metallica",
+    "genre": "Metal",
+    "duration": 516,
+    "cover": "/covers/1796314535703.jpg"
   }
 ]
