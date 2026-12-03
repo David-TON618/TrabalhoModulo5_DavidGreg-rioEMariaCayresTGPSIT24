@@ -132,8 +132,12 @@ Registo de trabalho
 
 *As entradas acima resumem o trabalho identificado nos commits de David. Outras sessões devem ser acrescentadas apenas quando corresponderem a trabalho efetivamente realizado.*
 
-Opinião da colega
-------------------
+Opinião dos colegas
+-------------------
+
+### David sobre o trabalho da Maria
+
+A Maria ficou responsável por algumas funcionalidades importantes da aplicação, nomeadamente a possibilidade de apagar músicas e marcar músicas como favoritas. Também desenvolveu a pesquisa, que permite encontrar músicas na coleção com mais facilidade, e contribuiu para o estilo visual da aplicação. Estas funcionalidades complementam o trabalho desenvolvido na API e ajudam a tornar a aplicação mais simples e agradável de utilizar. Gostei da forma como conseguimos juntar as nossas partes para construir uma aplicação funcional.
 
 ### Maria sobre o trabalho do David
 
