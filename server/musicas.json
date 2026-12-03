@@ -123,7 +123,7 @@
     "id": 16,
     "name": "Pizza Galaxy",
     "artist": "DIGITAL DESCENDANT",
-    "genre": "Electronic",
+    "genre": "Eletrônica",
     "duration": 345,
     "cover": "/covers/1796312858077.jpg"
   },
@@ -222,5 +222,13 @@
     "genre": "Sertanejo",
     "duration": 294,
     "cover": "/covers/1796314897177.jpg"
+  },
+  {
+    "id": 29,
+    "name": "Glimpse Of Us",
+    "artist": "Joji",
+    "genre": "R&B",
+    "duration": 233,
+    "cover": "/covers/1796333156907.png"
   }
 ]
