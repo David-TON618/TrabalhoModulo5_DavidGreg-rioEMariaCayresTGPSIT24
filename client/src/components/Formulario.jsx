@@ -82,7 +82,7 @@ function Formulario({ onAdicionar }) {
       !form.genre ||
       form.duration === '' ||
       !Number.isFinite(Number(form.duration)) ||
-      Number(form.duration) <= 0
+      Number(form.duration) < 0
     ) {
       setFormError('Fill in every field correctly.')
       return
@@ -165,7 +165,7 @@ function Formulario({ onAdicionar }) {
           <input
             id="duration"
             type="number"
-            min="1"
+            min="0"
             placeholder="Ex: 307"
             value={form.duration}
             onChange={setField('duration')}
