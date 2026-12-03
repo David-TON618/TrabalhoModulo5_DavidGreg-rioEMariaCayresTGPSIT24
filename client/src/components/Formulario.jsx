@@ -1,146 +1,219 @@
+import { useEffect, useState } from 'react'
 
-import { useState } from 'react'
+const GENRES = [
+  'R&B', 'Rock', 'Pop', 'Hip Hop', 'Rap', 'Indie',
+  'Funk', 'Sertanejo', 'Electronic', 'MPB', 'Jazz',
+  'Classical', 'Fado', 'Reggae', 'Samba', 'Blues',
+  'Gospel', 'Country', 'Punk', 'Metal', 'Vocaloid',
+  'Game', 'ASMR', 'Forró', 'Pagode', 'Tango',
+  'Salsa', 'K-Pop', 'J-Pop', 'Flamenco'
+]
+
+const EMPTY = {
+  name: '',
+  artist: '',
+  genre: '',
+  duration: ''
+}
 
 function Formulario({ onAdicionar }) {
-  const [name, setName] = useState('')
-  const [artist, setArtist] = useState('')
-  const [genre, setGenre] = useState('')
-  const [duration, setDuration] = useState('')
-  const [cover, setCover] = useState(null)
-
+  const [form, setForm] = useState(EMPTY)
+  const [file, setFile] = useState(null)
+  const [preview, setPreview] = useState('')
+  const [fileKey, setFileKey] = useState(0)
   const [formError, setFormError] = useState('')
-  const [submitting, setSubmitting] = useState(false)
+  const [saving, setSaving] = useState(false)
+
+  useEffect(() => {
+    return () => {
+      if (preview) {
+        URL.revokeObjectURL(preview)
+      }
+    }
+  }, [preview])
+
+  function setField(key) {
+    return (e) => {
+      setForm((previous) => ({
+        ...previous,
+        [key]: e.target.value
+      }))
+    }
+  }
+
+  function handleFile(e) {
+    const selectedFile = e.target.files[0]
+
+    setFormError('')
+
+    if (!selectedFile) {
+      setFile(null)
+      setPreview('')
+      return
+    }
+
+    if (!['image/png', 'image/jpeg'].includes(selectedFile.type)) {
+      setFormError('Only PNG and JPEG images are allowed.')
+      setFile(null)
+      setPreview('')
+      e.target.value = ''
+      return
+    }
+
+    if (selectedFile.size > 5 * 1024 * 1024) {
+      setFormError('The image must be 5 MB or smaller.')
+      setFile(null)
+      setPreview('')
+      e.target.value = ''
+      return
+    }
+
+    setFile(selectedFile)
+    setPreview(URL.createObjectURL(selectedFile))
+  }
 
   async function handleSubmit(e) {
     e.preventDefault()
-
     setFormError('')
-    setSubmitting(true)
 
-    const formData = new FormData()
-
-    formData.append('name', name)
-    formData.append('artist', artist)
-    formData.append('genre', genre)
-    formData.append('duration', duration)
-
-    if (cover) {
-      formData.append('cover', cover)
+    if (
+      !form.name.trim() ||
+      !form.artist.trim() ||
+      !form.genre ||
+      form.duration === '' ||
+      !Number.isFinite(Number(form.duration)) ||
+      Number(form.duration) <= 0
+    ) {
+      setFormError('Fill in every field correctly.')
+      return
     }
 
+    const data = new FormData()
+
+    data.append('name', form.name.trim())
+    data.append('artist', form.artist.trim())
+    data.append('genre', form.genre)
+    data.append('duration', form.duration)
+
+    if (file) {
+      data.append('cover', file)
+    }
+
+    setSaving(true)
+
     try {
-      const response = await fetch('http://localhost:3000/api/musicas', {
-        method: 'POST',
-        body: formData
-      })
+      await onAdicionar(data)
 
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.error)
-      }
-
-      onAdicionar(data)
-
-      setName('')
-      setArtist('')
-      setGenre('')
-      setDuration('')
-      setCover(null)
-      e.target.reset()
-
+      setForm(EMPTY)
+      setFile(null)
+      setPreview('')
+      setFileKey((previous) => previous + 1)
     } catch (error) {
       setFormError(error.message)
     } finally {
-      setSubmitting(false)
+      setSaving(false)
     }
   }
 
   return (
-    <section className="add-music">
+    <section className="form-section">
       <h2>Add new music</h2>
 
-      <form className="music-form" onSubmit={handleSubmit}>
-        <div className="form-group">
+      <form className="formulario" onSubmit={handleSubmit} noValidate>
+        <div className="input-group">
           <label htmlFor="name">Song name</label>
           <input
             id="name"
             type="text"
-            value={name}
-            onChange={e => setName(e.target.value)}
+            placeholder="Ex: Nights"
+            value={form.name}
+            onChange={setField('name')}
           />
         </div>
 
-        <div className="form-group">
+        <div className="input-group">
           <label htmlFor="artist">Artist</label>
           <input
             id="artist"
             type="text"
-            value={artist}
-            onChange={e => setArtist(e.target.value)}
+            placeholder="Ex: Frank Ocean"
+            value={form.artist}
+            onChange={setField('artist')}
           />
         </div>
 
-        <div className="form-group">
+        <div className="input-group">
           <label htmlFor="genre">Genre</label>
+
           <select
             id="genre"
-            value={genre}
-            onChange={e => setGenre(e.target.value)}
+            value={form.genre}
+            onChange={setField('genre')}
           >
             <option value="">Select a genre</option>
-            <option value="Pop">Pop</option>
-            <option value="Rap">Rap</option>
-            <option value="R&B">R&B</option>
-            <option value="Rock">Rock</option>
-            <option value="Electronic">Electronic</option>
-            <option value="Jazz">Jazz</option>
-            <option value="Classical">Classical</option>
-            <option value="Other">Other</option>
+
+            {GENRES.map((genre) => (
+              <option key={genre} value={genre}>
+                {genre}
+              </option>
+            ))}
           </select>
         </div>
 
-        <div className="form-group">
+        <div className="input-group">
           <label htmlFor="duration">Duration (seconds)</label>
           <input
             id="duration"
             type="number"
-            min="0"
-            value={duration}
-            onChange={e => setDuration(e.target.value)}
+            min="1"
+            placeholder="Ex: 307"
+            value={form.duration}
+            onChange={setField('duration')}
           />
         </div>
 
-        <div className="form-group">
-          <label htmlFor="cover">Album cover (PNG or JPEG)</label>
-          <input
-            id="cover"
-            type="file"
-            accept="image/png, image/jpeg"
-            onChange={e => setCover(e.target.files[0])}
-          />
-        </div>
+        <div className="input-group upload">
+          <label htmlFor="cover">Album cover (optional)</label>
 
-        {cover && (
-          <div className="cover-preview">
-            <p>Cover preview:</p>
-            <img
-              src={URL.createObjectURL(cover)}
-              alt="Selected album cover"
-              width="120"
+          <div className="upload-row">
+            <div className="upload-preview">
+              {preview
+                ? <img src={preview} alt="Selected cover preview" />
+                : <span>♪</span>}
+            </div>
+
+            <input
+              key={fileKey}
+              id="cover"
+              type="file"
+              accept="image/png,image/jpeg"
+              className="file-input"
+              onChange={handleFile}
             />
+
+            <label htmlFor="cover" className="upload-btn">
+              {file ? 'Change image' : 'Choose image'}
+            </label>
+
+            <span className="file-name">
+              {file ? file.name : 'PNG or JPEG, up to 5 MB'}
+            </span>
           </div>
-        )}
+        </div>
 
-        {formError && <p>{formError}</p>}
+        <div className="form-footer">
+          <p className="form-error" role="alert">
+            {formError}
+          </p>
 
-        <button
-          type="submit"
-          className="add-button"
-          disabled={submitting}
-        >
-          {submitting ? 'Adding...' : 'Add song'}
-        </button>
+          <button
+            type="submit"
+            className="btn-submit"
+            disabled={saving}
+          >
+            {saving ? 'Saving…' : 'Add song'}
+          </button>
+        </div>
       </form>
     </section>
   )

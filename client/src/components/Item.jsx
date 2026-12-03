@@ -1,26 +1,43 @@
+import Cover from './Cover'
+import formatTime from '../utils/formatTime'
 
-function Item({ musica }) {
+function Item({ musica, isLiked, onLike, onDelete }) {
   return (
-    <div className="music-card">
-      <img
-        src={musica.cover}
-        alt={`Album cover for ${musica.name}`}
-        className="music-cover"
-      />
+    <article className="card-musica">
+      <Cover name={musica.name} image={musica.cover} />
 
-      <div className="music-info">
-        <h3>{musica.name}</h3>
-        <p>{musica.artist}</p>
+      <button
+        type="button"
+        className={`like ${isLiked ? 'on' : ''}`}
+        onClick={() => onLike(musica.id)}
+        aria-pressed={isLiked}
+        aria-label={isLiked ? `Remove ${musica.name} from liked` : `Like ${musica.name}`}
+      >
+        {isLiked ? '♥' : '♡'}
+      </button>
 
-        <div className="music-details">
-          <span>{musica.genre}</span>
-          <span>
-            {Math.floor(musica.duration / 60)}:
-            {String(musica.duration % 60).padStart(2, '0')}
-          </span>
-        </div>
+      <button
+        type="button"
+        className="delete"
+        onClick={() => onDelete(musica)}
+        aria-label={`Delete ${musica.name}`}
+      >
+        ✕
+      </button>
+
+      <h3 className="card-nome" title={musica.name}>
+        {musica.name}
+      </h3>
+
+      <p className="card-artista">{musica.artist}</p>
+
+      <div className="card-footer">
+        <span className="card-genero">{musica.genre}</span>
+        <span className="card-duracao">
+          {formatTime(musica.duration)}
+        </span>
       </div>
-    </div>
+    </article>
   )
 }
 
