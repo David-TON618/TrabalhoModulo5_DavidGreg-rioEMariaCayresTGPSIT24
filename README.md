@@ -23,8 +23,19 @@ Estrutura do projeto
 ├── client/                 Frontend (React + Vite)
 │   ├── public/covers/      Capas dos álbuns
 │   └── src/
+│       ├── components/
+│       │   ├── Cover.jsx
+│       │   ├── Estatisticas.jsx
+│       │   ├── Filtros.jsx
+│       │   ├── Formulario.jsx
+│       │   ├── Item.jsx
+│       │   └── Pesquisa.jsx
+│       ├── utils/
+│       │   ├── coverHelpers.js
+│       │   └── formatTime.js
 │       ├── App.jsx
 │       ├── App.css
+│       ├── index.css
 │       └── main.jsx
 └── server/                 API (Express)
     ├── server.js
@@ -101,3 +112,13 @@ Problemas comuns
 "Cannot GET /" em localhost:3000: é normal, o servidor só serve a API. A app está em localhost:5173.
 npm run dev dá "Missing script": estás na pasta errada. Entra na client.
 A rota de apagar não funciona: reinicia o servidor depois de alterar o código.
+
+Registo de trabalho
+-------------------
+
+O registo de trabalho deve ser preenchido pelos dois elementos do grupo, com as datas e tarefas efetivamente realizadas em cada sessão.
+
+Revisão da funcionalidade do colega
+-----------------------------------
+
+Cada elemento deve acrescentar aqui a sua própria revisão (4 a 6 linhas) da funcionalidade desenvolvida pelo colega. As revisões devem ser escritas pelos próprios elementos do grupo.

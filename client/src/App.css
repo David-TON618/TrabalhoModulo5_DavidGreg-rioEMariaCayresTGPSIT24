@@ -306,6 +306,12 @@ body {
 
 .state.error { color: #ff7a8a; }
 
+.result-count {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
 /* Grelha */
 .music-grid {
   display: grid;
