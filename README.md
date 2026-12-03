@@ -132,18 +132,9 @@ Registo de trabalho
 
 *As entradas acima resumem o trabalho identificado nos commits de David. Outras sessões devem ser acrescentadas apenas quando corresponderem a trabalho efetivamente realizado.*
 
-Revisão da funcionalidade Maria
------------------------------------
+Opinião da colega
+------------------
 
-### 2 de dezembro Maria 
+### Maria sobre o trabalho do David
 
--criação da função deletar 
-- melhorias no frontend
--concertar pequenos erros
-
- ### 3 de dezembro Maria
-
- - adição de novos gêneros músicas
- - pequenas melhorias no frontend
- - adição de músicas
- - edição da parte técnica do readme 
+O David ficou responsável por grande parte da estrutura e do funcionamento da aplicação. Desenvolveu a ligação entre o frontend e a API, incluindo as funcionalidades de apresentação e adição de músicas. Também organizou o código em vários componentes, o que tornou o projeto mais fácil de compreender e manter. Ao longo do desenvolvimento, acrescentou a ordenação, melhorou a apresentação das capas e corrigiu alguns problemas de validação. Considero que o trabalho dele foi importante para garantir que as diferentes partes da aplicação funcionassem em conjunto.
