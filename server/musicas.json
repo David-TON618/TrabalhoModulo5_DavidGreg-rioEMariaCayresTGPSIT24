@@ -206,5 +206,21 @@
     "genre": "Metal",
     "duration": 516,
     "cover": "/covers/1796314535703.jpg"
+  },
+  {
+    "id": 27,
+    "name": "Meiga e Abusada",
+    "artist": "Anitta",
+    "genre": "Funk",
+    "duration": 229,
+    "cover": "/covers/1796314763417.jpg"
+  },
+  {
+    "id": 28,
+    "name": "Evidências",
+    "artist": "Chitãozinho & Xororó",
+    "genre": "Sertanejo",
+    "duration": 294,
+    "cover": "/covers/1796314897177.jpg"
   }
 ]
