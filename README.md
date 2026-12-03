@@ -132,7 +132,18 @@ Registo de trabalho
 
 *As entradas acima resumem o trabalho identificado nos commits de David. Outras sessões devem ser acrescentadas apenas quando corresponderem a trabalho efetivamente realizado.*
 
-Revisão da funcionalidade da colega
+Revisão da funcionalidade Maria
 -----------------------------------
 
-A Maria ficou responsável por implementar a funcionalidade de apagar músicas e por desenvolver o sistema de likes. Também trabalhou no estilo visual da aplicação, ajudando a melhorar a apresentação dos cartões e dos restantes elementos. Além disso, desenvolveu a pesquisa de músicas, tornando mais fácil encontrar uma faixa na coleção. Estas funcionalidades complementam o trabalho que desenvolvi na API e na organização do frontend.
+### 2 de dezembro Maria 
+
+-criação da função deletar 
+- melhorias no frontend
+-concertar pequenos erros
+
+ ### 3 de dezembro Maria
+
+ - adição de novos gêneros músicas
+ - pequenas melhorias no frontend
+ - adição de músicas
+ - edição da parte técnica do readme 
