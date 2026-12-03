@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 const GENRES = [
   'R&B', 'Rock', 'Pop', 'Hip Hop', 'Rap', 'Indie',
   'Funk', 'Sertanejo', 'Electronic', 'MPB', 'Jazz',
-  'Classical', 'Fado', 'Reggae', 'Samba', 'Blues',
+  'Clássica', 'Fado', 'Reggae', 'Samba', 'Blues',
   'Gospel', 'Country', 'Punk', 'Metal', 'Vocaloid',
   'Game', 'ASMR', 'Forró', 'Pagode', 'Tango',
   'Salsa', 'K-Pop', 'J-Pop', 'Flamenco'

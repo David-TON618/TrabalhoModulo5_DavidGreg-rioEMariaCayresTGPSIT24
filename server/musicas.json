@@ -83,7 +83,7 @@
     "id": 11,
     "name": "Crazy",
     "artist": "CeeLo Green, Danger Mouse e Gnarls Barkley",
-    "genre": "Eletrônica",
+    "genre": "Electronic",
     "duration": 181,
     "cover": "/covers/1796311568266.jpg"
   },
@@ -123,7 +123,7 @@
     "id": 16,
     "name": "Pizza Galaxy",
     "artist": "DIGITAL DESCENDANT",
-    "genre": "Eletrônica",
+    "genre": "Electronic",
     "duration": 345,
     "cover": "/covers/1796312858077.jpg"
   },

@@ -215,6 +215,12 @@ function App() {
           </p>
         )}
 
+        {!loading && !error && (
+          <p className="result-count">
+            A mostrar {sortedMusicas.length} de {musicas.length} músicas
+          </p>
+        )}
+
         <div className="music-grid">
           {!loading && !error && sortedMusicas.map((musica) => (
             <Item
