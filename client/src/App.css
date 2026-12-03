@@ -486,3 +486,43 @@ body {
     transition: none !important;
   }
 }
+
+.sort {
+  appearance: none;
+  -webkit-appearance: none;
+
+  background-color: #1c1c1c;
+  color: #e5e5e5;
+
+  border: 1px solid #333;
+  border-radius: 10px;
+
+  padding: 10px 38px 10px 14px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+
+  cursor: pointer;
+  outline: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23aaaaaa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.sort:hover {
+  background-color: #252525;
+  border-color: #555;
+}
+
+.sort:focus {
+  border-color: #888;
+}
+
+.sort option {
+  background-color: #1c1c1c;
+  color: #e5e5e5;
+}
