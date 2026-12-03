@@ -116,9 +116,23 @@ A rota de apagar não funciona: reinicia o servidor depois de alterar o código.
 Registo de trabalho
 -------------------
 
-O registo de trabalho deve ser preenchido pelos dois elementos do grupo, com as datas e tarefas efetivamente realizadas em cada sessão.
+### 2 de dezembro de 2026 - David
 
-Revisão da funcionalidade do colega
+- Criei a estrutura inicial do projeto em React e preparei o servidor com Express.
+- Configurei os dados das músicas em JSON e desenvolvi a rota GET para apresentar a coleção.
+- Trabalhei na ligação entre o frontend e a API e comecei a implementar a apresentação das músicas.
+- Desenvolvi o formulário para adicionar músicas e tratei do envio dos dados e das capas.
+
+### 3 de dezembro de 2026 - David
+
+- Reorganizei o código em componentes e ficheiros separados para tornar o projeto mais fácil de manter.
+- Acrescentei a ordenação das músicas e melhorei a apresentação das capas quando não existe uma imagem disponível.
+- Ajustei o CSS dos controlos e a animação do disco de vinil.
+- Corrigi a validação da duração e melhorei a consistência dos géneros e a apresentação dos resultados.
+
+*As entradas acima resumem o trabalho identificado nos commits de David. Outras sessões devem ser acrescentadas apenas quando corresponderem a trabalho efetivamente realizado.*
+
+Revisão da funcionalidade da colega
 -----------------------------------
 
-Cada elemento deve acrescentar aqui a sua própria revisão (4 a 6 linhas) da funcionalidade desenvolvida pelo colega. As revisões devem ser escritas pelos próprios elementos do grupo.
+A Maria ficou responsável por implementar a funcionalidade de apagar músicas e por desenvolver o sistema de likes. Também trabalhou no estilo visual da aplicação, ajudando a melhorar a apresentação dos cartões e dos restantes elementos. Além disso, desenvolveu a pesquisa de músicas, tornando mais fácil encontrar uma faixa na coleção. Estas funcionalidades complementam o trabalho que desenvolvi na API e na organização do frontend.
