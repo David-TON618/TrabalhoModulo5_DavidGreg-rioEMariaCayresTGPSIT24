@@ -41,10 +41,26 @@
   },
   {
     "id": 6,
-    "name": "Teste 123",
-    "artist": "David",
-    "genre": "Other",
-    "duration": 6767,
-    "cover": "/covers/1796245620913.png"
+    "name": "Faint",
+    "artist": "Linkin Park",
+    "genre": "Rock",
+    "duration": 168,
+    "cover": "/covers/1796309489275.jpg"
+  },
+  {
+    "id": 7,
+    "name": "You Owe Me",
+    "artist": "Malcolm Todd",
+    "genre": "Pop",
+    "duration": 221,
+    "cover": "/covers/1796309678308.jpg"
+  },
+  {
+    "id": 8,
+    "name": "DIE FOR ME",
+    "artist": "Chase Atlantic",
+    "genre": "R&B",
+    "duration": 207,
+    "cover": "/covers/1796309876763.jpg"
   }
 ]
